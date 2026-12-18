@@ -1,0 +1,19 @@
+Scoring-threshold sensitivity analysis (Supplementary Table 18)
+
+Panel A: L1 sample-size band sensitivity
+Largest analyzed cohort per article; one article Unclear (excluded, n = 36)
+
+Primary: <20 / 20-49 / >=50: high 6, moderate 25, low 5
+Alternative 1: <15 / 15-39 / >=40: high 2, moderate 25, low 9
+Alternative 2: <30 / 30-99 / >=100: high 14, moderate 21, low 1
+Cross-check: primary bands reproduce the published L1 ratings for all 36 rated articles
+
+Panel B: high-severity definition sensitivity
+Prevalence per criterion; denominators 37 studies (36 for L1)
+
+L1 Sample-size exposure: rating=3 6/36 (16.7%), rating>=2 31/36 (86.1%)
+L2 Population diversity: rating=3 3/37 (8.1%), rating>=2 36/37 (97.3%)
+L3 Ecological validity: rating=3 31/37 (83.8%), rating>=2 36/37 (97.3%)
+L4 Validation strategy: rating=3 16/37 (43.2%), rating>=2 31/37 (83.8%)
+L5 Dataset generalizability: rating=3 26/37 (70.3%), rating>=2 37/37 (100.0%)
+L6 Construct and reference-standard validity: rating=3 1/37 (2.7%), rating>=2 17/37 (45.9%)
