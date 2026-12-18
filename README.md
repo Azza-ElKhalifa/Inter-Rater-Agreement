@@ -47,6 +47,13 @@ The final synthesis includes 37 peer-reviewed empirical journal articles. Two re
 | `threshold_sensitivity.py` | L1 band-shift and high-severity definition sensitivity (Supplementary Table 18) |
 | `threshold_sensitivity_results.txt` | Output of the analysis |
 
+### Use-case profile analysis
+
+| File | Description |
+|------|-------------|
+| `use_case_profiles.py` | Limitation and RTFP profiles by stated primary use case (Supplementary Table 19) |
+| `use_case_profiles_results.txt` | Output of the analysis |
+
 ### Reviewer ratings and screening records
 
 | File | Description |
@@ -86,6 +93,7 @@ python reported_counts.py            # every descriptive count in the manuscript
 python agreement_eligible_set.py     # agreement statistics (Supplementary Table 17)
 python calculate_kappa.py            # agreement statistics, all stages
 python threshold_sensitivity.py       # scoring-threshold sensitivity (Supplementary Table 18)
+python use_case_profiles.py           # profiles by stated use case (Supplementary Table 19)
 cd dataset_dependence_analysis && python dataset_dependence_sensitivity.py
 cd ../figures && python fig2_timeline.py && python fig3_modalities.py && python fig4_datasets_emotion.py && python fig5_fusion_platforms.py && python fig6_limitations.py && python fig7_rtfp.py
 ```

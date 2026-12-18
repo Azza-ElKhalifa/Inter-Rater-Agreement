@@ -1,0 +1,12 @@
+Limitation and RTFP profiles by stated primary use case (Supplementary Table 19)
+
+Use case | n | L3 high | L4 high | L5 high | C2>=2 | C3>=2 | C4>=1 | C10>=1
+Clinical or health monitoring | 21 | 17 | 11 | 17 | 2 | 9 | 0 | 0
+General affective computing | 9 | 9 | 3 | 5 | 0 | 6 | 1 | 0
+Stress/workload monitoring | 5 | 4 | 2 | 3 | 0 | 3 | 0 | 0
+Automotive/safety | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0
+Consumer HCI | 1 | 0 | 0 | 1 | 1 | 1 | 0 | 0
+Total | 37 | 31 | 16 | 26 | 3 | 20 | 1 | 0
+
+Clinical or health monitoring (n = 21): L3 high 17 (81.0%), L4 high 11 (52.4%), L5 high 17 (81.0%)
+Remaining studies (n = 16): L3 high 14 (87.5%), L4 high 5 (31.3%), L5 high 9 (56.3%)
