@@ -13,7 +13,7 @@ The final synthesis includes 37 peer-reviewed empirical journal articles. Two re
 | File | Description |
 |------|-------------|
 | `studies_extraction_37.csv` | Study-level data extraction for the 37 included articles (19 fields) |
-| `fulltext_exclusion_log.csv` | The 13 full-text exclusions, each with citation and specific reason |
+| `fulltext_exclusion_log.csv` | The 9 full-text exclusions, each with citation and specific reason |
 | `agreement_eligible_set.py` | Inter-rater agreement on the eligible set: four-level RTFP (370 ratings), L1-L6 (222 ratings), and the independent-reviewer L1-L6 agreement, with bootstrap 95% CIs |
 | `agreement_eligible_set_results.txt` | Output of `agreement_eligible_set.py` |
 | `reported_counts.py` | Recomputes every descriptive count reported in the manuscript |
@@ -29,7 +29,7 @@ The final synthesis includes 37 peer-reviewed empirical journal articles. Two re
 | `figures/fig5_fusion_platforms.py` | Figure 5: fusion strategies and sensor platforms |
 | `figures/fig6_limitations.py` | Figure 6: L1-L6 limitation heatmap and distributions |
 | `figures/fig7_rtfp.py` | Figure 7: four-level RTFP domain profile, reporting gaps, and recommendations |
-| `figures/studies_33_extraction.csv`, `figures/limitations_33.csv`, `figures/rtfp_fourlevel_33.csv` | Input data for the figure scripts |
+| `figures/studies_37_extraction.csv`, `figures/limitations_37.csv`, `figures/rtfp_fourlevel_37.csv` | Input data for the figure scripts |
 
 ### Dataset-dependence sensitivity analysis
 
@@ -38,6 +38,14 @@ The final synthesis includes 37 peer-reviewed empirical journal articles. Two re
 | `dataset_dependence_analysis/dataset_cluster_assignments.csv` | Primary dataset, cluster, and role of each article |
 | `dataset_dependence_analysis/dataset_dependence_sensitivity.py` | Reduced-set and leave-one-dataset-out analysis (Supplementary Tables 13-14) |
 | `dataset_dependence_analysis/sensitivity_results.txt` | Output of the analysis |
+
+### Scoring-threshold sensitivity analysis
+
+| File | Description |
+|------|-------------|
+| `sample_sizes_37.csv` | Largest analyzed cohort per article (L1 input; one article Unclear) |
+| `threshold_sensitivity.py` | L1 band-shift and high-severity definition sensitivity (Supplementary Table 18) |
+| `threshold_sensitivity_results.txt` | Output of the analysis |
 
 ### Reviewer ratings and screening records
 
@@ -77,6 +85,7 @@ pip install numpy pandas scikit-learn matplotlib
 python reported_counts.py            # every descriptive count in the manuscript
 python agreement_eligible_set.py     # agreement statistics (Supplementary Table 17)
 python calculate_kappa.py            # agreement statistics, all stages
+python threshold_sensitivity.py       # scoring-threshold sensitivity (Supplementary Table 18)
 cd dataset_dependence_analysis && python dataset_dependence_sensitivity.py
 cd ../figures && python fig2_timeline.py && python fig3_modalities.py && python fig4_datasets_emotion.py && python fig5_fusion_platforms.py && python fig6_limitations.py && python fig7_rtfp.py
 ```
