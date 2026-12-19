@@ -13,6 +13,7 @@ The final synthesis includes 37 peer-reviewed empirical journal articles. Two re
 | File | Description |
 |------|-------------|
 | `studies_extraction_37.csv` | Study-level data extraction for the 37 included articles (19 fields) |
+| `participant_characteristics_37.csv` | Participant age, sex, health status, and population per article (Supplementary Table 20) |
 | `fulltext_exclusion_log.csv` | The 9 full-text exclusions, each with citation and specific reason |
 | `agreement_eligible_set.py` | Inter-rater agreement on the eligible set: four-level RTFP (370 ratings), L1-L6 (222 ratings), and the independent-reviewer L1-L6 agreement, with bootstrap 95% CIs |
 | `agreement_eligible_set_results.txt` | Output of `agreement_eligible_set.py` |

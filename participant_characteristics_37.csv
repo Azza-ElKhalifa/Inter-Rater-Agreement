@@ -1,0 +1,38 @@
+#,Study,Age_Years,Sex,Health_Status,Population_As_Described
+1,Katsigiannis & Ramzan (2018),22-33 (mean 26.6),14 M / 9 F,Healthy,Volunteers
+2,Zheng et al. (2019),20-24,8 F of 15,"Healthy, right-handed",Self-collected sample
+3,Nakisa et al. (2020),20-38,9 F / 8 M,N/R,Self-collected sample
+4,Dar et al. (2020),N/RS,"14 M / 9 F (DREAMER, restated)",N/RS,"Public datasets (DREAMER, AMIGOS)"
+5,Dziezyc et al. (2020),N/RS,N/RS,N/RS,"Public datasets (AMIGOS, ASCERTAIN, DECAF, WESAD)"
+6,Ayata et al. (2020),N/RS,N/RS,N/RS,Public dataset (DEAP)
+7,Sun et al. (2020),Mean 27.6 (SD 4.8),Male only (12),No history of mental illness or drug abuse,Volunteers
+8,Kwon et al. (2021),21-35 (mean 26.7),10 M / 10 F,N/R,Self-collected sample
+9,Miranda-Correa et al. (2021),21-40 (mean 28.3),13 F of 40,Healthy,Self-collected sample (AMIGOS)
+10,Du et al. (2022),19-25,25 M / 25 F,No cardiovascular disease,Chinese undergraduate students
+11,Jiang et al. (2022),N/RS,N/RS,N/RS,"Graduate students (WESAD, restated)"
+12,Nandi & Xhafa (2022),N/RS,"16 M / 16 F (DEAP, restated)",N/RS,Public dataset (DEAP)
+13,Younis et al. (2022),18-22,N/R,N/R,University students
+14,Akbulut (2022),N/R,N/R,N/R,Self-collected sample (CVDiMo)
+15,Yang et al. (2023),18-36 (mean 23.9),21 M / 19 F,Healthy; no cardiovascular or neurological illness,Campus recruitment
+16,Zitouni et al. (2023),19-30,12 M / 9 F,N/RS,Public dataset (K-EmoCon)
+17,Wang et al. (2024),Mean 23.9 (SD 3.5),13 M / 2 F,No history of neurological or psychiatric illness,Self-collected sample
+18,Gong et al. (2024),N/RS,N/RS,N/RS,"Public datasets (SEED, SEED-FRA)"
+19,Sriram Kumar et al. (2024),"22-37 (CASE); 25-30 (WESAD), restated","15 M / 15 F (CASE); 12 M / 3 F (WESAD), restated",N/RS,"Public datasets (CASE, WESAD)"
+20,Zhang et al. (2024),"Mean 21.8 (SD 3.1) (UBFC-Phys); mean 27.5 (SD 2.4) (WESAD), restated","10 M / 46 F (UBFC-Phys); 12 M / 3 F (WESAD), restated",N/RS,"Public datasets (UBFC-Phys, WESAD)"
+21,Hou et al. (2024),"Mean 36.2 (HR-EEG4EMO); mean 27.3 (DECAF), restated","9 F; 14 F, restated",N/RS,"Public datasets (HR-EEG4EMO, DECAF)"
+22,Yang et al. (2024),"Young (qualitative; full POPANE dataset, restated)",N/RS,"Healthy (full POPANE dataset, restated)","Public dataset (POPANE, Studies 3-6)"
+23,Li & Peng (2024),N/RS,N/RS,N/RS,Public dataset (MAHNOB-HCI)
+24,Moon et al. (2024),"18-39 (Ulm-TSST); 18-44 (TERS-ER), restated","N/RS (physiological datasets Ulm-TSST, TERS-ER); actor sex restated for the auxiliary speech corpora (RAVDESS 12 M / 12 F, TESS 2 F, SAVEE 4 M)",N/RS,"Public datasets (Ulm-TSST, TERS-ER, speech corpora)"
+25,Polo et al. (2025),22-30 (mean 24.3),33.3% F,Eligibility criteria only: pre-existing medical or psychiatric conditions excluded,Italian university students
+26,Nandini et al. (2025),19-29 (restated),21 F / 22 M (restated),N/RS,Public dataset (EMOGNITION)
+27,Safavi et al. (2025),N/RS,"16 M / 16 F (full DEAP cohort, restated)",N/RS,Public datasets (DEAP; LieWaves)
+28,Kuyucu et al. (2025),18-65 (eligibility range); mean 32.7,62 M / 33 F,N/R (inclusion criteria only),Campus recruitment
+29,Vu et al. (2025),N/RS,N/RS,N/RS,Public dataset (CASE)
+30,Hosseini et al. (2025),21-35 (mean 25.3),N/R,"Eligibility criteria only: pregnancy, heavy smoking, mental disorders, and chronic or cardiovascular diseases excluded",University students
+31,Boateng et al. (2026),47-81 (mean 68),13 opposite-sex couples,One partner with type 2 diabetes (oral medication; insulin excluded); the other without diabetes or psychological disorder,"Couples, German-speaking Switzerland"
+32,Thangarajan et al. (2026),N/RS,N/RS,N/RS,"Public datasets (DEAP, AMIGOS, MAHNOB-HCI)"
+33,Zhou et al. (2026),N/RS,N/RS,N/RS,"Public datasets (MAHNOB-HCI, DEAP)"
+34,Barki et al. (2026),20-30,14 M / 7 F,Healthy,University students
+35,Liang et al. (2026),N/RS,N/RS,N/RS,"Public datasets (DEAP, DREAMER, WESAD)"
+36,Gahlan & Sethia (2026),Mean 25.1 (SD 1.7),12 M / 11 F,"Healthy, no history of mental or neurological conditions",Undergraduate students
+37,Lee et al. (2026),Mean 36.2 (SD 11.4),24 F / 7 M,"PHQ-9 screening: no depression 19, light 9, moderate 3; pregnancy excluded","Call agents, South Korea"
