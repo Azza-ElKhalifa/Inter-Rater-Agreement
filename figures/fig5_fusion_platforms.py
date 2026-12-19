@@ -19,42 +19,71 @@ print(f'Loaded {len(papers)} papers')
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(18, 7),
                                gridspec_kw={'width_ratios': [1.2, 1]})
 
-# Panel (a): fusion strategies (lollipop)
-fusion_counts = Counter()
+# Panel (a): fusion levels and fusion mechanisms (lollipop, two groups)
+LEVEL_MAP = {
+    'Early/Feature-level': 'Feature-level (early)',
+    'Feature-level (EEG + ECG)': 'Feature-level (early)',
+    'Feature-level (top-10 multimodal features)': 'Feature-level (early)',
+    'Feature-level (multimodal features)': 'Feature-level (early)',
+    'Late/Decision-level': 'Decision-level (late)',
+    'Decision-level (linear SVM meta-classifier)': 'Decision-level (late)',
+    'Hybrid': 'Hybrid',
+}
+MECH_MAP = {
+    'Feature concatenation': 'Feature concatenation',
+    'Ensemble/Stacking': 'Ensemble/stacking',
+    'Correlation-based': 'Correlation-based',
+    'Majority voting': 'Majority voting',
+    'Cross-modal attention': 'Cross-modal attention',
+    'Attention-based': 'Attention-based',
+    'Switch/Dynamic': 'Switch/dynamic',
+    'Broad Learning': 'Broad learning',
+}
+NOT_REPORTED = ('Not reported', 'Not specified', 'Not detailed', 'Not mentioned', 'N/A')
+
+level_counts, mech_counts = Counter(), Counter()
 for p in papers:
     for part in str(p.get('Fusion Strategy', '')).split(';'):
         part = part.strip()
-        if part and part not in ('Not reported', 'Not specified', 'Not detailed',
-                                 'Not mentioned', 'N/A'):
-            fusion_counts[part] += 1
+        if not part or part in NOT_REPORTED:
+            continue
+        if part in LEVEL_MAP:
+            level_counts[LEVEL_MAP[part]] += 1
+        elif part in MECH_MAP:
+            mech_counts[MECH_MAP[part]] += 1
+        else:
+            raise ValueError(f'Unmapped fusion token: {part}')
+print('Fusion levels:', dict(level_counts))
+print('Fusion mechanisms:', dict(mech_counts))
 
-sorted_items = sorted(fusion_counts.items(), key=lambda x: x[1], reverse=True)
-sorted_items = [x for x in sorted_items if x[1] >= 2]
-print('Fusion:', dict(sorted_items))
+rows = [('Fusion level', None)]
+rows += sorted(level_counts.items(), key=lambda x: x[1], reverse=True)
+rows += [('Fusion mechanism', None)]
+rows += sorted(mech_counts.items(), key=lambda x: x[1], reverse=True)
 
-fu_names = [x[0] for x in sorted_items]
-fu_counts = [x[1] for x in sorted_items]
+header_idx = [i for i, (_, c) in enumerate(rows) if c is None]
+group_tops = {header_idx[0] + 1, header_idx[1] + 1}
 
-y_pos = list(range(len(fu_names)))
-for i, count in enumerate(fu_counts):
+for i, (name, count) in enumerate(rows):
+    if count is None:
+        continue
     ax1.plot([0, count], [i, i], color='#CCCCCC', linewidth=0.8,
              linestyle='--', zorder=1)
-
-marker_colors = ['#555555' if i < 2 else '#AAAAAA' for i in range(len(fu_names))]
-marker_sizes = [140 if i < 2 else 100 for i in range(len(fu_names))]
-
-for i, (count, color, size) in enumerate(zip(fu_counts, marker_colors, marker_sizes)):
+    color = '#555555' if i in group_tops else '#AAAAAA'
+    size = 140 if i in group_tops else 100
     ax1.scatter(count, i, marker='X', s=size, c=color, zorder=2)
-
-for i, count in enumerate(fu_counts):
     ax1.text(count + 0.3, i, str(count), ha='left', va='center',
              fontsize=17, fontweight='bold')
 
-ax1.set_yticks(y_pos)
-ax1.set_yticklabels(fu_names, fontsize=19)
+ax1.set_yticks(range(len(rows)))
+ax1.set_yticklabels([name for name, _ in rows], fontsize=19)
+for i, tick in enumerate(ax1.get_yticklabels()):
+    if i in header_idx:
+        tick.set_fontweight('bold')
+        tick.set_fontsize(20)
 ax1.invert_yaxis()
 ax1.set_xlabel('Number of Studies', fontsize=18)
-ax1.set_xlim(0, max(fu_counts) + 2)
+ax1.set_xlim(0, max(list(level_counts.values()) + list(mech_counts.values())) + 2)
 ax1.xaxis.set_major_locator(plt.MaxNLocator(integer=True))
 
 ax1.text(0, 1.03, r'$\bf{a}$', fontsize=18, transform=ax1.transAxes, ha='left', va='bottom')
