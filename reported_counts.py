@@ -1,5 +1,5 @@
 # Recomputes every descriptive count reported in the manuscript from the
-# data files (33 included studies).
+# data files (37 included studies).
 import csv
 from collections import Counter
 
@@ -49,13 +49,35 @@ for p in papers:
         else 'Binary' if hb else 'Other'] += 1
 print('\nEmotion representation:', dict(emo))
 
-fus = Counter()
+LEVEL_MAP = {
+    'Early/Feature-level': 'Feature-level (early)',
+    'Feature-level (EEG + ECG)': 'Feature-level (early)',
+    'Feature-level (top-10 multimodal features)': 'Feature-level (early)',
+    'Feature-level (multimodal features)': 'Feature-level (early)',
+    'Late/Decision-level': 'Decision-level (late)',
+    'Decision-level (linear SVM meta-classifier)': 'Decision-level (late)',
+    'Hybrid': 'Hybrid',
+}
+MECH_MAP = {
+    'Feature concatenation': 'Feature concatenation', 'Ensemble/Stacking': 'Ensemble/stacking',
+    'Correlation-based': 'Correlation-based', 'Majority voting': 'Majority voting',
+    'Cross-modal attention': 'Cross-modal attention', 'Attention-based': 'Attention-based',
+    'Switch/Dynamic': 'Switch/dynamic', 'Broad Learning': 'Broad learning',
+}
+NR_TOKENS = ('Not reported', 'Not specified', 'Not detailed', 'Not mentioned', 'N/A')
+levels, mechs, fus_nr = Counter(), Counter(), 0
 for p in papers:
-    for part in str(p['Fusion Strategy']).split(';'):
-        part = part.strip()
-        if part and part not in ('Not reported', 'Not specified', 'Not detailed', 'Not mentioned', 'N/A'):
-            fus[part] += 1
-print('\nFusion strategies (>=2):', {k: v for k, v in fus.most_common() if v >= 2})
+    toks = [t.strip() for t in str(p['Fusion Strategy']).split(';') if t.strip()]
+    if all(t in NR_TOKENS for t in toks):
+        fus_nr += 1
+    for t in toks:
+        if t in LEVEL_MAP:
+            levels[LEVEL_MAP[t]] += 1
+        elif t in MECH_MAP:
+            mechs[MECH_MAP[t]] += 1
+print('\nFusion levels:', dict(levels.most_common()))
+print('Fusion mechanisms:', dict(mechs.most_common()))
+print('Fusion not reported:', fus_nr)
 
 print('\nLimitation profile (high severity, mean):')
 for L in ['L1', 'L2', 'L3', 'L4', 'L5', 'L6']:
@@ -63,12 +85,9 @@ for L in ['L1', 'L2', 'L3', 'L4', 'L5', 'L6']:
     hi = sum(1 for x in v if x == 3)
     print(f'  {L}: high {hi}/{len(v)} ({hi/len(v)*100:.1f}%), mean {sum(v)/len(v):.2f}')
 
-domains = [('Technical validation', [3, 4]), ('Naturalistic/longitudinal', [2, 5]),
-           ('Wearable sensing and explainability', [1, 6]), ('Application utility', [9]),
-           ('Safety/privacy/security', [7, 8]), ('Regulation/implementation', [10])]
-print('\nRTFP domain profile (not reported / discussed / implemented / evaluated):')
-for name, cs in domains:
-    v = [int(r[f'C{c}']) for r in rtfp for c in cs]
-    n = len(v)
-    pct = [sum(1 for x in v if x == k) / n * 100 for k in range(4)]
-    print(f'  {name}: ' + ' / '.join(f'{p:.1f}%' for p in pct))
+print('\nRTFP per-criterion profile (not reported / discussed / implemented / evaluated):')
+for c in range(1, 11):
+    v = [int(r[f'C{c}']) for r in rtfp]
+    counts = [sum(1 for x in v if x == k) for k in range(4)]
+    pct = ' / '.join(f'{n}/37 ({n / 37 * 100:.1f}%)' if n else '0' for n in counts)
+    print(f'  C{c}: {pct}')
