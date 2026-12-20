@@ -2,7 +2,7 @@
 
 Supporting data and analysis code for the systematic review:
 
-> **Translational evidence gaps in multimodal affective-state recognition for digital health: a systematic review**
+> **Clinical evidence and translational gaps in multimodal affective state recognition for digital health**
 
 The final synthesis includes 37 peer-reviewed empirical journal articles. Two reviewers (A.E. and M.K.) independently performed all screening, limitation assessment, Reported Translational Features Profile (RTFP) coding, and data extraction, with disagreements resolved by consensus and, where necessary, adjudication. A third reviewer (H.Y.) independently validated the title-and-abstract screening and the limitation assessment.
 
